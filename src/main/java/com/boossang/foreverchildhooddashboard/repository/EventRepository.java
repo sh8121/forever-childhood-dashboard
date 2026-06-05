@@ -2,6 +2,7 @@ package com.boossang.foreverchildhooddashboard.repository;
 
 import com.boossang.foreverchildhooddashboard.domain.Event;
 import jakarta.persistence.EntityManager;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,13 +10,10 @@ import java.util.List;
 
 @Transactional
 @Repository
+@RequiredArgsConstructor
 public class EventRepository {
 
     private final EntityManager entityManager;
-
-    public EventRepository(EntityManager entityManager) {
-        this.entityManager = entityManager;
-    }
 
     public void save(Event event) {
         entityManager.persist(event);

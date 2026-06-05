@@ -1,4 +1,4 @@
-package com.boossang.foreverchildhooddashboard.service.query;
+package com.boossang.foreverchildhooddashboard.service.model;
 
 import lombok.Data;
 

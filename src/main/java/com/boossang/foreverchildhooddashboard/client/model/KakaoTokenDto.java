@@ -1,9 +1,9 @@
-package com.boossang.foreverchildhooddashboard.client.dto;
+package com.boossang.foreverchildhooddashboard.client.model;
 
 import lombok.Data;
 
 @Data
-public class TokenResultDto {
+public class KakaoTokenDto {
     private String access_token;
     private String token_type;
     private String refresh_token;

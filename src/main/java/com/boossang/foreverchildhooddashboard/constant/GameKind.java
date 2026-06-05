@@ -1,7 +1,7 @@
 package com.boossang.foreverchildhooddashboard.constant;
 
 public enum GameKind {
-    FootVolleyBall,
-    Bowling,
-    Lol
+    FOOT_VOLLEY_BALL,
+    BOWLING,
+    LOL
 }

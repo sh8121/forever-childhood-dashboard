@@ -4,19 +4,21 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
-
 @Entity
+@Table(name = "EVENT")
 @Getter
 @Setter
 public class Event {
+
     @Id
     @GeneratedValue
     @Column(name = "EVENT_ID")
-    private Long id;
+    private long eventId;
 
     @Column(name = "TITLE")
     private String title;

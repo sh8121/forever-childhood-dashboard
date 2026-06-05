@@ -1,6 +1,6 @@
 package com.boossang.foreverchildhooddashboard.controller;
 
-import com.boossang.foreverchildhooddashboard.property.KakaoProperties;
+import com.boossang.foreverchildhooddashboard.config.KakaoProperties;
 import com.boossang.foreverchildhooddashboard.service.MemberService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;

@@ -2,10 +2,10 @@ package com.boossang.foreverchildhooddashboard.service;
 
 import com.boossang.foreverchildhooddashboard.domain.Event;
 import com.boossang.foreverchildhooddashboard.repository.EventRepository;
-import com.boossang.foreverchildhooddashboard.service.command.CreateEventCommand;
-import com.boossang.foreverchildhooddashboard.service.command.UpdateEventCommand;
-import com.boossang.foreverchildhooddashboard.service.query.EventDetailQuery;
-import com.boossang.foreverchildhooddashboard.service.query.EventSimpleQuery;
+import com.boossang.foreverchildhooddashboard.service.model.CreateEventCommand;
+import com.boossang.foreverchildhooddashboard.service.model.UpdateEventCommand;
+import com.boossang.foreverchildhooddashboard.service.model.EventDetailQuery;
+import com.boossang.foreverchildhooddashboard.service.model.EventSimpleQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,10 +25,10 @@ public class EventService {
     public EventDetailQuery getEventDetail(long eventId) {
         Event event = eventRepository.find(eventId);
         if(event == null)
-            throw new IllegalArgumentException("Wrong Info");
+            throw new IllegalArgumentException("No Exist");
 
         EventDetailQuery eventDetail = new EventDetailQuery();
-        eventDetail.setEventId(event.getId());
+        eventDetail.setEventId(event.getEventId());
         eventDetail.setTitle(event.getTitle());
         eventDetail.setEventDate(event.getEventDate());
         eventDetail.setDescription(event.getDescription());
@@ -37,6 +37,7 @@ public class EventService {
     }
 
     public long createEvent(CreateEventCommand command) {
+        //TODO validator
         if(command == null ||
             !StringUtils.hasText(command.getTitle()) ||
             command.getEventDate() == null ||
@@ -50,21 +51,23 @@ public class EventService {
 
         eventRepository.save(event);
 
-        return event.getId();
+        return event.getEventId();
     }
 
     public void updateEvent(UpdateEventCommand command) {
+        //TODO Validator
         if(command == null ||
             !StringUtils.hasText(command.getDescription()))
             throw new IllegalArgumentException("Not Enough Info");
 
         Event event = eventRepository.find(command.getEventId());
         if(event == null)
-            throw new IllegalArgumentException("Wrong Info");
+            throw new IllegalArgumentException("No Exist");
 
         event.setDescription(command.getDescription());
     }
 
+    //TODO
     public List<EventSimpleQuery> searchEvent() {
         //TODO Need To Impl
         List<Event> events = eventRepository.findAll();
@@ -72,7 +75,7 @@ public class EventService {
         List<EventSimpleQuery> result = new ArrayList<>();
         for (Event event : events) {
             EventSimpleQuery eventSimple = new EventSimpleQuery();
-            eventSimple.setEventId(event.getId());
+            eventSimple.setEventId(event.getEventId());
             eventSimple.setTitle(event.getTitle());
             eventSimple.setEventDate(event.getEventDate());
 

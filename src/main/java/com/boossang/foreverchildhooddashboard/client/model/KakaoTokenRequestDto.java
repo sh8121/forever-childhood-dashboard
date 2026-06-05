@@ -1,9 +1,9 @@
-package com.boossang.foreverchildhooddashboard.client.dto;
+package com.boossang.foreverchildhooddashboard.client.model;
 
 import lombok.Data;
 
 @Data
-public class TokenRequestDto {
+public class KakaoTokenRequestDto {
     private String grant_type;
     private String client_id;
     private String client_secret;

@@ -1,16 +1,18 @@
 package com.boossang.foreverchildhooddashboard.client;
 
-import com.boossang.foreverchildhooddashboard.client.dto.UserResultDto;
+import com.boossang.foreverchildhooddashboard.client.model.KakaoUserDto;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.service.annotation.GetExchange;
+import org.springframework.web.service.annotation.HttpExchange;
 
-@FeignClient(
-    name = "KakaoUserClient",
-    url = "${kakao.user-url}"
-)
+@HttpExchange(url = "${kakao.user-url}")
 public interface KakaoUserClient {
-    @GetMapping(value = "/me", produces = MediaType.APPLICATION_JSON_VALUE, headers = "Authorization=Bearer {accessToken}")
-    UserResultDto getUser(@RequestParam("accessToken") String accessToken);
+
+    @GetExchange(url = "/me", accept = MediaType.APPLICATION_JSON_VALUE)
+    KakaoUserDto getUser(HttpHeaders headers);
 }
