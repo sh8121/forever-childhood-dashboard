@@ -20,9 +20,9 @@ public class MemberController {
 
     @GetMapping("/login-form")
     public String loginForm(Model model) {
-        model.addAttribute("kakaoAuthorizationUrl", kakaoProperties.getAuthorizationUrl());
-        model.addAttribute("kakaoClientId", kakaoProperties.getClientId());
-        model.addAttribute("kakaoRedirectUrl", kakaoProperties.getRedirectUrl());
+        model.addAttribute("kakaoAuthorizationUrl", kakaoProperties.authorizationUrl());
+        model.addAttribute("kakaoClientId", kakaoProperties.clientId());
+        model.addAttribute("kakaoRedirectUrl", kakaoProperties.redirectUrl());
 
         return "member/loginForm";
     }

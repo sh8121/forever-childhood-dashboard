@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forever-childhood-dashboard-deployment
+  labels:
+    name: forever-childhood-dashboard-deployment
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      namePrefix: forever-childhood-dashboard-pod
+  template:
+    metadata:
+      generateName: forever-childhood-dashboard-pod
+      labels:
+        namePrefix: forever-childhood-dashboard-pod
+    spec:
+      containers:
+        - name: forever-childhood-dashboard
+          image: forever-childhood-dashboard:1.1
+          ports:
+            - containerPort: 8080
+              name: http
+

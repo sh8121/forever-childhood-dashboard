@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: forever-childhood-dashboard-replicaset
+  labels:
+    name: forever-childhood-dashboard-replicaset
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      namePrefix: forever-childhood-dashboard-pod
+  template:
+    metadata:
+      generateName: forever-childhood-dashboard-pod
+      labels:
+        namePrefix: forever-childhood-dashboard-pod
+    spec:
+      containers:
+        - name: forever-childhood-dashboard
+          image: forever-childhood-dashboard:1.0
+          ports:
+            - containerPort: 8080
+              name: http
+
+
